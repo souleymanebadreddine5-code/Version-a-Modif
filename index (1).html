@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick &amp; Deli — Version retenue &amp; corrections</title>
+<meta name="description" content="Récapitulatif du projet de site Pick &amp; Deli : version A retenue et détail des corrections apportées.">
+<meta name="theme-color" content="#0E0D0C">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --noir:#0E0D0C;
+  --orange:#E55E2E;
+  --creme:#FEFDFB;
+  --sable:#F3EDE5;
+  --gris:#8E8A84;
+  --pad:clamp(18px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--noir);overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{
+  margin:0;width:100%;max-width:100%;overflow-x:hidden;
+  background:var(--noir);color:var(--creme);
+  font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+@supports(padding:env(safe-area-inset-left)){
+  .wrap{padding-left:calc(var(--pad) + env(safe-area-inset-left));padding-right:calc(var(--pad) + env(safe-area-inset-right))}
+}
+.eyebrow{font-size:clamp(10px,2.6vw,12px);letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--orange)}
+.cond{font-family:"Barlow Condensed","Manrope",sans-serif;font-weight:800;text-transform:uppercase}
+
+/* ---------- EN-TÊTE ---------- */
+.top{background:var(--noir);border-bottom:1px solid rgba(254,253,251,.12);position:sticky;top:0;z-index:20;
+  backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px)}
+.top-in{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo-mark{width:38px;height:38px;flex:none;border-radius:50%;background:var(--orange);display:grid;place-items:center;
+  font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:17px;color:#fff;letter-spacing:-.02em}
+.logo-txt{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .btn{padding:11px 20px;font-size:14px}
+
+.hero{position:relative;background:var(--noir);color:var(--creme);padding:clamp(40px,8vw,80px) 0 clamp(34px,6vw,60px);overflow:hidden}
+.hero::after{content:"";position:absolute;right:-14%;top:-30%;width:70%;padding-bottom:70%;border-radius:50%;
+  background:radial-gradient(circle,rgba(229,94,46,.30),transparent 68%);pointer-events:none}
+.hero h1{position:relative;margin:16px 0 0;font-family:"Barlow Condensed","Manrope",sans-serif;font-weight:800;
+  text-transform:uppercase;font-size:clamp(44px,11vw,110px);line-height:.88;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lede{position:relative;margin:20px 0 0;max-width:62ch;color:rgba(254,253,251,.72);font-size:clamp(15px,3.6vw,18px)}
+.meta{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1px solid rgba(254,253,251,.22);border-radius:999px;padding:7px 15px;font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:rgba(254,253,251,.75)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:15px;
+  transition:transform .25s,background .25s,color .25s}
+.btn-1{background:var(--orange);color:#fff}
+.btn-1:hover{transform:translateY(-3px)}
+.btn-2{border:1.5px solid rgba(254,253,251,.28);color:var(--creme)}
+.btn-2:hover{background:var(--creme);color:var(--noir);transform:translateY(-3px)}
+.btn-3{border:1.5px solid rgba(14,13,12,.24);color:var(--noir)}
+.btn-3:hover{background:var(--noir);color:var(--creme);transform:translateY(-3px)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* ---------- CARTE DU SITE RETENU ---------- */
+.choix{background:var(--creme);color:var(--noir);padding:clamp(40px,7vw,76px) 0}
+.choix h2{margin:12px 0 10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(30px,7vw,58px);line-height:.96;letter-spacing:-.01em}
+.choix .sub{color:#6E6A65;max-width:66ch;font-size:clamp(15px,3.5vw,17px)}
+.retenu{margin-top:clamp(26px,5vw,40px);background:var(--noir);color:var(--creme);border-radius:22px;overflow:hidden;
+  box-shadow:0 26px 60px -30px rgba(14,13,12,.6)}
+.retenu-haut{padding:clamp(24px,5vw,40px);position:relative;overflow:hidden}
+.retenu-haut::after{content:"";position:absolute;right:-20%;bottom:-60%;width:60%;padding-bottom:60%;border-radius:50%;
+  background:radial-gradient(circle,rgba(229,94,46,.32),transparent 68%);pointer-events:none}
+.badge{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border-radius:999px;
+  padding:8px 16px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.retenu h3{position:relative;margin:18px 0 8px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(34px,8vw,62px);line-height:.94;letter-spacing:-.01em}
+.retenu p{position:relative;color:rgba(254,253,251,.7);max-width:60ch}
+.retenu-actions{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.retenu-bas{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(254,253,251,.14)}
+.retenu-bas div{padding:18px 12px;text-align:center;border-right:1px solid rgba(254,253,251,.14)}
+.retenu-bas div:last-child{border-right:none}
+.retenu-bas b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(24px,6vw,36px);line-height:1}
+.retenu-bas span{display:block;margin-top:2px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(254,253,251,.5)}
+
+/* ---------- MODIFICATIONS ---------- */
+.mods{background:var(--sable);color:var(--noir);padding:clamp(44px,8vw,84px) 0}
+.mods h2{margin:12px 0 10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(30px,7vw,58px);line-height:.96;letter-spacing:-.01em}
+.mods .sub{color:#6E6A65;max-width:66ch;font-size:clamp(15px,3.5vw,17px)}
+.bloc{margin-top:clamp(26px,5vw,44px);border-top:2px solid rgba(14,13,12,.16);padding-top:22px}
+.bloc-tete{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1;color:var(--orange)}
+.bloc-tete h3{margin:0;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(22px,5.4vw,34px);line-height:1.02;letter-spacing:.01em}
+.origine{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--noir);
+  border-radius:999px;padding:6px 13px;white-space:nowrap}
+.origine.client{background:var(--orange)}
+.items{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px}
+.items li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(14,13,12,.12)}
+.items li:last-child{border-bottom:none}
+.tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--noir);display:grid;place-items:center;margin-top:2px}
+.tick svg{width:13px;height:13px;stroke:var(--orange);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.items strong{display:block;font-size:17px;line-height:1.3}
+.items span{display:block;color:#6E6A65;font-size:15px;margin-top:2px}
+
+/* ---------- À VALIDER ---------- */
+.valider{background:var(--noir);color:var(--creme);padding:clamp(44px,8vw,80px) 0}
+.valider h2{margin:12px 0 10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(28px,6.4vw,52px);line-height:.98;letter-spacing:-.01em}
+.valider .sub{color:rgba(254,253,251,.68);max-width:64ch;font-size:clamp(15px,3.5vw,17px)}
+.qcards{display:grid;gap:14px;margin-top:30px;grid-template-columns:1fr}
+.q{background:rgba(254,253,251,.05);border:1px solid rgba(254,253,251,.14);border-radius:18px;padding:22px}
+.q h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:.03em}
+.q p{margin:0;color:rgba(254,253,251,.66);font-size:15px}
+
+/* ---------- PIED ---------- */
+.pied{background:var(--orange);color:#fff;padding:clamp(40px,7vw,72px) 0}
+.pied h2{margin:10px 0 12px;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(30px,7.4vw,60px);line-height:.94;letter-spacing:-.015em}
+.pied .eyebrow{color:rgba(255,255,255,.8)}
+.pied p{color:rgba(255,255,255,.9);max-width:58ch}
+.pied-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-blanc{background:#fff;color:var(--noir)}
+.btn-blanc:hover{transform:translateY(-3px)}
+.btn-bord{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-bord:hover{background:#fff;color:var(--noir);transform:translateY(-3px)}
+.legal{background:var(--noir);color:rgba(254,253,251,.45);font-size:13px;padding:22px 0}
+.legal-in{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+
+@media(min-width:760px){
+  .qcards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .top .btn span{display:none}
+  .retenu-actions .btn{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="logo">
+      <span class="logo-mark">P&amp;D</span>
+      <span class="logo-txt">Pick &amp; Deli</span>
+    </div>
+    <a class="btn btn-1" href="version-a-v2.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span>Ouvrir le site</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Projet de site internet · Août 2026</p>
+    <h1>Version retenue<br><em>&amp; modifications</em></h1>
+    <p class="lede">Après présentation des deux maquettes, la version A a été retenue. Ce document récapitule le site choisi et les corrections apportées depuis, en dernier lieu la série de relecture transmise le 10 août : allègement des textes, mise en avant du stockage et de la logistique, et mise à jour des coordonnées.</p>
+    <div class="meta">
+      <span class="chip on">Version A retenue</span>
+      <span class="chip">Choix de M. Soum</span>
+      <span class="chip">Mise à jour du 10 août 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="choix">
+  <div class="wrap">
+    <p class="eyebrow">Le site choisi</p>
+    <h2>Version A — Ça roule pour vous</h2>
+    <p class="sub">La version jour : fond sombre, identité orange Pick &amp; Deli, tableau des prestations façon panneau d&rsquo;affichage et parcours de livraison animé. L&rsquo;interface n&rsquo;a pas bougé : seuls les textes, les chiffres et les coordonnées ont été corrigés.</p>
+
+    <div class="retenu">
+      <div class="retenu-haut">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M4 12.5 9 17.5 20 6.5"/></svg>
+          Retenue par le client
+        </span>
+        <h3>Version A</h3>
+        <p>Site vitrine complet, une seule page, optimisé mobile et ordinateur. Bouton d&rsquo;appel unique donnant les deux lignes, e-mail pré-rempli, WhatsApp et itinéraire fonctionnels.</p>
+        <div class="retenu-actions">
+          <a class="btn btn-1" href="version-a-v2.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Voir le site
+          </a>
+          <a class="btn btn-2" href="version-a-v2.html#logistique">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/></svg>
+            Aller à la partie logistique
+          </a>
+        </div>
+      </div>
+      <div class="retenu-bas">
+        <div><b>7</b><span>Prestations</span></div>
+        <div><b>1&thinsp;000 m²</b><span>Entrepôt</span></div>
+        <div><b>14</b><span>Corrections</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mods">
+  <div class="wrap">
+    <p class="eyebrow">Ce qui a changé</p>
+    <h2>Les corrections apportées</h2>
+    <p class="sub">Aucune modification de l&rsquo;interface validée : mêmes couleurs, mêmes polices, mêmes animations. Toutes les demandes de la relecture ont été appliquées telles quelles.</p>
+
+    <div class="bloc">
+      <div class="bloc-tete">
+        <span class="num">01</span>
+        <h3>Haut de page</h3>
+        <span class="origine client">Relecture du 10 août</span>
+      </div>
+      <ul class="items">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Zone couverte élargie</strong><span>Le bandeau annonce désormais &laquo; Messagerie &middot; Fret express &middot; Région Sud-Est &raquo; à la place de Nîmes.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Nouveau texte d&rsquo;accueil</strong><span>Enlèvement et stockage de vos marchandises dans notre entrepôt à Nîmes, logistique de proximité pour une clientèle régionale, 24h/24 et 7j/7.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Un seul bouton d&rsquo;appel</strong><span>Les deux numéros ne sont plus affichés côte à côte : un bouton &laquo; Appeler &raquo; ouvre les deux lignes, en haut de page comme en bas.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Compteurs remplacés</strong><span>Les 240 clients satisfaits laissent la place à 1&thinsp;000 m² d&rsquo;entrepôt, 24h/24, 7j/7 et 365 jours par an.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Trajet conservé</strong><span>La ligne animée Nîmes – Montpellier – Marseille – Lyon – Paris reste en place.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-tete">
+        <span class="num">02</span>
+        <h3>Prestations allégées</h3>
+        <span class="origine client">Relecture du 10 août</span>
+      </div>
+      <ul class="items">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Titre simplifié</strong><span>&laquo; Ce qu&rsquo;on prend en charge &raquo; et son paragraphe ont été supprimés : il reste &laquo; Nos prestations &raquo;.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Descriptions retirées</strong><span>Les petits textes sous chaque prestation ont été enlevés. La liste se lit d&rsquo;un coup d&rsquo;œil.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Point retrait</strong><span>La mention de l&rsquo;enseigne partenaire a été retirée : la ligne s&rsquo;appelle simplement &laquo; Point retrait &raquo;.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Chauffeur privé supprimé</strong><span>La ligne n&rsquo;apparaît plus. Le déménagement, lui, a été conservé (à confirmer, voir plus bas).</span></div></li>
+      </ul>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-tete">
+        <span class="num">03</span>
+        <h3>Stockage &amp; logistique</h3>
+        <span class="origine client">Relecture du 10 août</span>
+      </div>
+      <ul class="items">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Titre seul</strong><span>Le paragraphe &laquo; Votre stock à Nîmes… &raquo; a été supprimé. Il reste &laquo; Stockage &amp; logistique &raquo;.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Une ligne qui résume tout</strong><span>1&thinsp;000 m² de stockage, transport, manutention, gardiennage et livraison.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Parcours conservé</strong><span>Réception → Stockage → Préparation → Expédition, avec le camion animé.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Plus aucun terme anglais</strong><span>Le cross-docking a été retiré ; les autres mots ont été remplacés par leur équivalent professionnel français.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-tete">
+        <span class="num">04</span>
+        <h3>Engagements &amp; contact</h3>
+        <span class="origine client">Relecture du 10 août</span>
+      </div>
+      <ul class="items">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Quatre promesses, sans détail</strong><span>Réactivité, ponctualité, sécurité, satisfaction : les titres seuls, les sous-textes ont été enlevés.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Contact allégé</strong><span>&laquo; Dites-nous où et quand &raquo; devient &laquo; Où et quand &raquo;, sans paragraphe en dessous.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Plus aucun prénom sur le site</strong><span>Les deux cartes affichent uniquement les numéros, sans nom ni fonction.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Adresse mise à jour</strong><span>99 Impasse de la Station, 30900 Nîmes — corrigée dans le contact, l&rsquo;itinéraire, le pied de page et la fiche Google.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="bloc">
+      <div class="bloc-tete">
+        <span class="num">05</span>
+        <h3>Technique &amp; référencement</h3>
+        <span class="origine">Sous le capot</span>
+      </div>
+      <ul class="items">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Fiche Google mise à jour</strong><span>Activités, adresse, code postal et les deux numéros sont déclarés dans le code de la page.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Bouton d&rsquo;appel sans script</strong><span>Il fonctionne même si le téléphone bloque les animations ou le JavaScript.</span></div></li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg></span><div><strong>Affichage vérifié</strong><span>Safari iPhone, Chrome et ordinateur : aucune bande blanche sur les côtés, aucun défilement horizontal.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="valider">
+  <div class="wrap">
+    <p class="eyebrow">Avant mise en ligne</p>
+    <h2>Trois points à confirmer</h2>
+    <p class="sub">Rien de bloquant, mais ces points doivent être tranchés avant la publication.</p>
+    <div class="qcards">
+      <div class="q">
+        <h4>Le code postal</h4>
+        <p>L&rsquo;adresse affichée est 99 Impasse de la Station, 30900 Nîmes. Le premier dossier indiquait 30000 : confirmer lequel figure sur les documents de la société.</p>
+      </div>
+      <div class="q">
+        <h4>La ligne &laquo; Déménagement &raquo;</h4>
+        <p>Seul le chauffeur privé était barré sur les notes : le déménagement a donc été conservé. À supprimer aussi ?</p>
+      </div>
+      <div class="q">
+        <h4>Les libellés à droite</h4>
+        <p>Chaque prestation garde une petite étiquette (24h/24 &middot; 7j/7, Retrait sur place…). Elles peuvent être retirées si la liste doit être encore plus nue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pied">
+  <div class="wrap">
+    <p class="eyebrow">Une remarque, une correction ?</p>
+    <h2>On ajuste et on met en ligne</h2>
+    <p>Toute correction reste possible avant publication. Il restera ensuite à choisir l&rsquo;hébergement et le nom de domaine.</p>
+    <div class="pied-actions">
+      <a class="btn btn-blanc" href="version-a-v2.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Revoir le site
+      </a>
+      <a class="btn btn-bord" href="mailto:picketdeli@gmail.com?subject=Site%20Pick%20%26%20Deli%20%E2%80%94%20retour%20sur%20la%20version%20A">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        Envoyer un retour
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="legal">
+  <div class="wrap legal-in">
+    <span>Pick &amp; Deli SAS · SIREN 953 216 843 · RCS Nîmes</span>
+    <span>Document de présentation — version A retenue, corrections du 10 août 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
